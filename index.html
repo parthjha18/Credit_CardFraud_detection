@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexBank | Fraud Monitoring System</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar for realistic look -->
+        <div class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-building-columns"></i>
+                <h2>NexBank</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><i class="fa-solid fa-shield-halved"></i> Live Monitoring</li>
+                <li><i class="fa-solid fa-chart-line"></i> Analytics</li>
+                <li><i class="fa-solid fa-users"></i> Customers</li>
+                <li><i class="fa-solid fa-gear"></i> Settings</li>
+            </ul>
+            <div class="user-profile">
+                <div class="avatar">Admin</div>
+                <div class="info">
+                    <p class="name">System Administrator</p>
+                    <p class="role">Fraud Prevention Dept.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header>
+                <h1>Live Transaction Analyzer</h1>
+                <p>Real-time ML-powered anomaly detection</p>
+            </header>
+
+            <div class="content-wrapper">
+                <div class="card form-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-credit-card"></i> Simulate Transaction</h3>
+                    </div>
+                    
+                    <form id="prediction-form">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="amount">Transaction Amount (USD)</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-dollar-sign"></i>
+                                    <input type="number" id="amount" placeholder="e.g. 150.00" step="0.01" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="merchant">Merchant Category</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-store"></i>
+                                    <select id="merchant" required>
+                                        <option value="Groceries & Retail">Groceries & Retail</option>
+                                        <option value="Restaurant & Dining">Restaurant & Dining</option>
+                                        <option value="Travel & Airlines">Travel & Airlines</option>
+                                        <option value="Electronics">Electronics</option>
+                                        <option value="Crypto Exchange">Crypto Exchange (High Risk)</option>
+                                        <option value="Dark Web Services">Unknown/Offshore (Critical Risk)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="location">Transaction Location</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <select id="location" required>
+                                        <option value="Domestic - Known Device">Domestic - Known Device</option>
+                                        <option value="Domestic - New Device">Domestic - New Device</option>
+                                        <option value="International - Standard">International - Standard</option>
+                                        <option value="International - High Risk Zone">International - High Risk Zone</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="submit-btn">
+                            <span>Analyze Transaction</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card result-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-microchip"></i> AI Analysis Result</h3>
+                    </div>
+                    
+                    <div id="loading" class="hidden">
+                        <div class="spinner"></div>
+                        <p>Running ML models via API...</p>
+                    </div>
+
+                    <div id="initial-state" class="state-box">
+                        <i class="fa-solid fa-satellite-dish"></i>
+                        <p>Waiting for transaction data...</p>
+                    </div>
+
+                    <div id="result-box" class="hidden">
+                        <div class="status-icon" id="status-icon"></div>
+                        <h2 id="result-text"></h2>
+                        <div class="metrics">
+                            <div class="metric">
+                                <span class="label">Fraud Risk Score</span>
+                                <span class="value" id="risk-score"></span>
+                            </div>
+                            <div class="metric">
+                                <span class="label">AI Confidence</span>
+                                <span class="value" id="confidence-score"></span>
+                            </div>
+                        </div>
+                        <p class="action-text" id="action-text"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
